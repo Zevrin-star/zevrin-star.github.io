@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MC 必备站点 · Zevrin</title>
+<meta name="description" content="Minecraft 常用站点合集：官网、Wiki、模组站、加载器、皮肤站。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23E08A1E'/><text x='32' y='44' font-size='36' font-family='Arial' font-weight='bold' fill='%23fff' text-anchor='middle'>Z</text></svg>">
+<style>
+  :root{
+    --bg:#fbfbfc; --card:#fff; --border:#e9e9ec; --ink:#111214; --muted:#6c7280;
+    --chip:#f2f3f5; --accent:#F0A43C; --accent-deep:#B4690E; --shadow:0 1px 2px rgba(16,18,20,.04);
+    --shadow-hover:0 10px 28px rgba(16,18,20,.09);
+  }
+  html[data-theme="dark"]{
+    --bg:#111214; --card:#191b1e; --border:#2a2d31; --ink:#f2f3f5; --muted:#9aa1ab;
+    --chip:#23262a; --accent:#F0A43C; --accent-deep:#F0A43C; --shadow:0 1px 2px rgba(0,0,0,.4);
+    --shadow-hover:0 10px 28px rgba(0,0,0,.5);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.6;transition:background .25s,color .25s;
+  }
+  a{color:inherit;text-decoration:none}
+
+  .topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)}
+  .topbar-in{max-width:1060px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:10px}
+  .mark-sm{width:26px;height:26px;border-radius:8px;flex:none;background:linear-gradient(145deg,#FFC46B,#E08A1E);
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(224,138,30,.35)}
+  .brand-name{font-weight:700;font-size:15.5px}
+  .spacer{flex:1}
+  .back{font-size:13.5px;color:var(--muted)}
+  .back:hover{color:var(--accent-deep)}
+  .icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--card);
+    color:var(--muted);display:grid;place-items:center;cursor:pointer;font-size:15px;line-height:1;
+    transition:border-color .18s,color .18s}
+  .icon-btn:hover{border-color:var(--accent);color:var(--accent-deep)}
+
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  .head{padding:56px 0 26px}
+  .head h1{margin:0;font-size:38px;font-weight:800;letter-spacing:-.8px}
+  .head p{margin:10px 0 0;color:var(--muted);font-size:15px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:20px}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;
+    transition:transform .18s,box-shadow .18s,border-color .18s;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:#e0c39a}
+  html[data-theme="dark"] .card:hover{border-color:#5a4a33}
+  .card-top{display:flex;align-items:center;gap:11px}
+  .icon{width:38px;height:38px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px}
+  .i-amber{background:linear-gradient(145deg,#FFC46B,#E08A1E)}
+  .i-blue{background:linear-gradient(145deg,#7AB6FF,#2F6FED)}
+  .i-green{background:linear-gradient(145deg,#8FE0B4,#22A35C)}
+  .i-violet{background:linear-gradient(145deg,#C4A8FF,#7350E0)}
+  .i-pink{background:linear-gradient(145deg,#FFA9C4,#E0537F)}
+  .i-slate{background:linear-gradient(145deg,#9AA6B6,#4B5768)}
+  .name{font-size:16.5px;font-weight:700;flex:1}
+  .arrow{color:var(--muted);opacity:.7;font-size:15px;transition:transform .18s,color .18s}
+  .card:hover .arrow{transform:translate(2px,-2px);color:var(--accent-deep)}
+  .url{font-size:12.5px;color:var(--muted);word-break:break-all;opacity:.9}
+  .tags{display:flex;gap:7px;flex-wrap:wrap}
+  .tag{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--muted)}
+
+  footer{margin-top:40px;border-top:1px solid var(--border);padding:30px 0 42px;text-align:center;color:var(--muted);font-size:13px}
+
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:620px){
+    .grid{grid-template-columns:1fr}
+    .head h1{font-size:30px}
+    .head{padding:40px 0 20px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="mark-sm">Z</div>
+    <div class="brand-name">Zevrin</div>
+    <div class="spacer"></div>
+    <a class="back" href="index.html">← 返回首页</a>
+    <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">◐</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="head">
+    <h1>MC 必备站点</h1>
+    <p>下载游戏、查资料、找模组、换皮肤，常用的都在这儿。</p>
+  </div>
+
+  <div class="grid">
+
+    <a class="card" href="https://www.minecraft.net/zh-hans" target="_blank" rel="noopener">
+      <div class="card-top"><div class="icon i-green">M</div><div class="name">Minecraft 官网</div><div class="arrow">↗</div></div>
+      <div class="url">minecraft.net/zh-hans</div>
+      <div class="tags"><span class="tag">官方</span><span class="tag">正版购买</span></div>
+    </a>
+
+    <a class="card" href="https://zh.minecraft.wiki" target="_blank" rel="noopener">
+      <div class="card-top"><div class="icon i-slate">W</div><div class="name">Minecraft Wiki</div><div class="arrow">↗</div></div>
+      <div class="url">zh.minecraft.wiki</div>
+      <div class="tags"><span class="tag">百科</span><span class="tag">中文</span></div>
+    </a>
+
+    <a class="card" href="https://www.mcmod.cn" target="_blank" rel="noopener">
+      <div class="card-top"><div class="icon i-blue">C</div><div class="name">MCMod 百科</div><div class="arrow">↗</div></div>
+      <div class="url">mcmod.cn</div>
+      <div class="tags"><span class="tag">模组资料</span><span class="tag">中文</span></div>
+    </a>
+
+    <a class="card" href="https://modrinth.com" target="_blank" rel="noopener">
+      <div class="card-top"><div class="icon i-green">◈</div><div class="name">Modrinth</div><div class="arrow">↗</div></div>
+      <div class="url">modrinth.com</div>
+      <div class="tags"><span class="tag">模组</span><span class="tag">整合包</span><span class="tag">无广告</span></div>
+    </a>
+
+    <a class="card" href="https://www.curseforge.com/minecraft" target="_blank" rel="noopener">
+      <div class="card-top"><div class="icon i-amber">F</div><div class="name">CurseForge</div><div class="arrow">↗</div></div>
+      <div class="url">curseforge.com/minecraft</div>
+      <div class="tags"><span class="tag">模组</span><span class="tag">整合包</span><span class="tag">最全</span></div>
+    </a>
+
+    <a class="card" href="https://fabricmc.net" target="_blank" rel="noopener">
+      <div class="card-top"><div class="icon i-violet">Fa</div><div class="name">Fabric</div><div class="arrow">↗</div></div>
+      <div class="url">fabricmc.net</div>
+      <div class="tags"><span class="tag">加载器</span><span class="tag">轻量</span></div>
+    </a>
+
+    <a class="card" href="https://files.minecraftforge.net" target="_blank" rel="noopener">
+      <div class="card-top"><div class="icon i-slate">Fo</div><div class="name">Forge</div><div class="arrow">↗</div></div>
+      <div class="url">files.minecraftforge.net</div>
+      <div class="tags"><span class="tag">加载器</span><span class="tag">整合包常用</span></div>
+    </a>
+
+    <a class="card" href="https://optifine.net/downloads" target="_blank" rel="noopener">
+      <div class="card-top"><div class="icon i-blue">O</div><div class="name">OptiFine</div><div class="arrow">↗</div></div>
+      <div class="url">optifine.net/downloads</div>
+      <div class="tags"><span class="tag">优化</span><span class="tag">光影</span></div>
+    </a>
+
+    <a class="card" href="https://littleskin.cn" target="_blank" rel="noopener">
+      <div class="card-top"><div class="icon i-pink">L</div><div class="name">LittleSkin</div><div class="arrow">↗</div></div>
+      <div class="url">littleskin.cn</div>
+      <div class="tags"><span class="tag">皮肤</span><span class="tag">外置登录</span></div>
+    </a>
+
+  </div>
+
+  <footer>© 2026 Zevrin</footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeBtn');
+  var saved=null; try{saved=localStorage.getItem('zevrin-site-theme');}catch(e){}
+  var dark = saved ? saved==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  function apply(d){ root.setAttribute('data-theme', d?'dark':'light'); btn.textContent=d?'◑':'◐'; }
+  apply(dark);
+  btn.addEventListener('click',function(){
+    dark=!dark; apply(dark);
+    try{localStorage.setItem('zevrin-site-theme', dark?'dark':'light');}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
