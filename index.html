@@ -65,6 +65,7 @@
   section{padding-bottom:22px}
   .sec-title{font-size:27px;font-weight:800;letter-spacing:-.4px;margin:34px 0 18px}
   .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 
   .card{
     background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px;
@@ -80,6 +81,9 @@
   }
   .i-amber{background:linear-gradient(145deg,#FFC46B,#E08A1E)}
   .i-blue{background:linear-gradient(145deg,#7AB6FF,#2F6FED)}
+  .i-violet{background:linear-gradient(145deg,#C79BFF,#7B45E0)}
+  .i-green{background:linear-gradient(145deg,#8FE0A8,#2E9E62)}
+  .i-rose{background:linear-gradient(145deg,#FFA3B8,#D9455F)}
   .card-title{font-size:17.5px;font-weight:700;flex:1;letter-spacing:-.1px}
   .arrow{color:var(--muted);font-size:15px;opacity:.75;transition:transform .18s,color .18s}
   a.card:hover .arrow{transform:translate(2px,-2px);color:var(--accent-deep)}
@@ -108,12 +112,14 @@
 
   @media (max-width:900px){
     .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
     .hero{padding:56px 0 44px;gap:20px}
     .hero h1{font-size:44px}
     .mark-lg{width:84px;height:84px;border-radius:22px;font-size:46px}
   }
   @media (max-width:620px){
     .grid{grid-template-columns:1fr}
+    .grid-2{grid-template-columns:1fr}
     .hero{flex-direction:column;align-items:flex-start;gap:16px;padding:44px 0 34px}
     .hero h1{font-size:36px}
     .sec-title{font-size:23px}
@@ -167,7 +173,7 @@
 
   <section>
     <div class="sec-title">工具</div>
-    <div class="grid">
+    <div class="grid grid-2">
 
       <a class="card" href="sites.html">
         <div class="card-top">
@@ -179,11 +185,35 @@
         <div class="tags"><span class="tag">Minecraft</span><span class="tag">导航</span></div>
       </a>
 
-      <div class="card card-ghost">
-        <div class="plus">+</div>
-        <div class="t">更多工具</div>
-        <div class="s">想到再加</div>
-      </div>
+      <a class="card" href="https://studio.tdogmc.cn/zh_cn/" target="_blank" rel="noopener">
+        <div class="card-top">
+          <div class="icon i-violet">S</div>
+          <div class="card-title">皮肤编辑器</div>
+          <div class="arrow">↗</div>
+        </div>
+        <p>在 3D 模型上直接逐像素画皮肤，内外两层分开画，导出 64×64 PNG，正版和网易版都能用。</p>
+        <div class="tags"><span class="tag">Minecraft</span><span class="tag">皮肤</span><span class="tag">在线工具</span></div>
+      </a>
+
+      <a class="card" href="https://www.chunkbase.com/apps/seed-map" target="_blank" rel="noopener">
+        <div class="card-top">
+          <div class="icon i-green">M</div>
+          <div class="card-title">种子地图</div>
+          <div class="arrow">↗</div>
+        </div>
+        <p>填一个种子就能看到群系、村庄、要塞、远古城市在哪儿，开图之前先把地形摸清楚。</p>
+        <div class="tags"><span class="tag">Minecraft</span><span class="tag">种子</span><span class="tag">地图</span></div>
+      </a>
+
+      <a class="card" href="https://www.chunkbase.com/apps/seed-finder" target="_blank" rel="noopener">
+        <div class="card-top">
+          <div class="icon i-rose">F</div>
+          <div class="card-title">种子筛选器</div>
+          <div class="arrow">↗</div>
+        </div>
+        <p>先提条件再找种子：出生点要什么群系、附近要有什么结构，符合条件的种子一次列出来。</p>
+        <div class="tags"><span class="tag">Minecraft</span><span class="tag">种子</span><span class="tag">筛选</span></div>
+      </a>
 
     </div>
     <div class="center"><a class="pill" href="sites.html">查看全部工具 →</a></div>
