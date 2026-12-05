@@ -40,6 +40,7 @@
     box-shadow:0 2px 6px rgba(224,138,30,.35);
   }
   .brand-name{font-weight:700;font-size:15.5px;letter-spacing:.2px}
+  img.mark-sm{border-radius:50%;object-fit:cover;display:block;box-shadow:0 2px 6px rgba(0,0,0,.12)}
   .spacer{flex:1}
   .icon-btn{
     width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--card);
@@ -58,6 +59,7 @@
     display:grid;place-items:center;color:#fff;font-weight:800;font-size:58px;letter-spacing:-1px;
     box-shadow:0 14px 34px rgba(223,135,27,.32), inset 0 1px 0 rgba(255,255,255,.45);
   }
+  img.mark-lg{border-radius:50%;object-fit:cover;display:block;box-shadow:0 12px 30px rgba(0,0,0,.16)}
   .hero h1{margin:0;font-size:56px;line-height:1.12;letter-spacing:-1.2px;font-weight:800}
   .hero .sub{margin:12px 0 0;color:var(--muted);font-size:15.5px}
 
@@ -130,7 +132,7 @@
 
 <div class="topbar">
   <div class="topbar-in">
-    <div class="mark-sm">Z</div>
+    <img class="mark-sm" src="avatar.png" alt="Zevrin 头像">
     <div class="brand-name">Zevrin</div>
     <div class="spacer"></div>
     <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">◐</button>
@@ -140,7 +142,7 @@
 <div class="wrap">
 
   <header class="hero">
-    <div class="mark-lg">Z</div>
+    <img class="mark-lg" src="avatar.png" alt="Zevrin 头像">
     <div>
       <h1>Zevrin</h1>
       <p class="sub">自己做的小东西都放这儿 —— 启动器、工具，以及一些还在写着的东西。</p>
