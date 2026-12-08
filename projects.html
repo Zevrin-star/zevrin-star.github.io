@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目 · Zevrin</title>
+<meta name="description" content="Zevrin 做过和正在写的项目。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23E08A1E'/><text x='32' y='44' font-size='36' font-family='Arial' font-weight='bold' fill='%23fff' text-anchor='middle'>Z</text></svg>">
+<style>
+  :root{
+    --bg:#fbfbfc; --card:#fff; --border:#e9e9ec; --ink:#111214; --muted:#6c7280;
+    --chip:#f2f3f5; --accent:#F0A43C; --accent-deep:#B4690E; --shadow:0 1px 2px rgba(16,18,20,.04);
+    --shadow-hover:0 10px 28px rgba(16,18,20,.09);
+  }
+  html[data-theme="dark"]{
+    --bg:#111214; --card:#191b1e; --border:#2a2d31; --ink:#f2f3f5; --muted:#9aa1ab;
+    --chip:#23262a; --accent:#F0A43C; --accent-deep:#F0A43C; --shadow:0 1px 2px rgba(0,0,0,.4);
+    --shadow-hover:0 10px 28px rgba(0,0,0,.5);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.6;transition:background .25s,color .25s;
+  }
+  a{color:inherit;text-decoration:none}
+
+  /* 顶栏 */
+  .topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)}
+  .topbar-in{max-width:1060px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:10px}
+  img.mark-sm{width:26px;height:26px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+  .brand-name{font-weight:700;font-size:15.5px;letter-spacing:.2px}
+  .spacer{flex:1}
+  .icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--card);
+    color:var(--muted);display:grid;place-items:center;cursor:pointer;font-size:15px;line-height:1;
+    transition:border-color .18s,color .18s,transform .18s}
+  .icon-btn:hover{border-color:var(--accent);color:var(--accent-deep);transform:translateY(-1px)}
+
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+
+  /* 页头 */
+  .back-pill{display:inline-flex;align-items:center;gap:6px;margin:34px 0 18px;padding:8px 16px;
+    border:1px solid var(--border);background:var(--card);border-radius:999px;color:var(--muted);
+    font-size:13.5px;transition:border-color .18s,color .18s}
+  .back-pill:hover{border-color:var(--accent);color:var(--accent-deep)}
+  .head-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+  .head-row h1{margin:0;font-size:38px;font-weight:800;letter-spacing:-.8px}
+
+  /* 卡片 / 列表 切换 */
+  .seg{display:flex;gap:4px;padding:4px;border:1px solid var(--border);border-radius:999px;background:var(--chip)}
+  .seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;
+    padding:7px 15px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+    transition:background .18s,color .18s}
+  .seg button.active{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+
+  /* 卡片视图 */
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:20px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;gap:13px;min-height:186px;
+    transition:transform .18s,box-shadow .18s,border-color .18s}
+  a.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:#e0c39a}
+  html[data-theme="dark"] a.card:hover{border-color:#5a4a33}
+  .card-top{display:flex;align-items:center;gap:11px}
+  .icon{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;
+    color:#fff;font-weight:800;font-size:19px}
+  .i-amber{background:linear-gradient(145deg,#FFC46B,#E08A1E)}
+  .card-title{font-size:17.5px;font-weight:700;flex:1;letter-spacing:-.1px}
+  .arrow{color:var(--muted);font-size:15px;opacity:.75;transition:transform .18s,color .18s}
+  a.card:hover .arrow{transform:translate(2px,-2px);color:var(--accent-deep)}
+  .card p{margin:0;font-size:14.5px;line-height:1.68;color:var(--muted);flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{font-size:12.5px;padding:5px 11px;border-radius:999px;background:var(--chip);color:var(--muted)}
+
+  .card-ghost{border-style:dashed;background:transparent;box-shadow:none;justify-content:center;align-items:center;text-align:center;gap:6px}
+  .card-ghost .plus{width:40px;height:40px;border-radius:11px;border:1px dashed var(--border);
+    display:grid;place-items:center;color:var(--muted);font-size:20px;margin-bottom:2px}
+  .card-ghost .t{font-size:14.5px;font-weight:600;color:var(--muted)}
+  .card-ghost .s{font-size:12.5px;color:var(--muted);opacity:.8}
+
+  /* 列表视图 */
+  .list{display:flex;flex-direction:column;gap:12px;padding-bottom:20px}
+  .grid[hidden],.list[hidden]{display:none}
+  .row{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;
+    box-shadow:var(--shadow);display:flex;align-items:center;gap:15px;transition:transform .18s,box-shadow .18s,border-color .18s}
+  a.row:hover{transform:translateY(-1px);box-shadow:var(--shadow-hover);border-color:#e0c39a}
+  html[data-theme="dark"] a.row:hover{border-color:#5a4a33}
+  .row .icon{width:38px;height:38px;border-radius:10px;font-size:17px}
+  .row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .row-name{font-size:16px;font-weight:700}
+  .row-desc{font-size:13.5px;color:var(--muted);line-height:1.55}
+  .row .tags{margin-top:5px}
+  .row-ghost{border-style:dashed;background:transparent;box-shadow:none;justify-content:center;color:var(--muted)}
+
+  footer{margin-top:40px;border-top:1px solid var(--border);padding:30px 0 42px;text-align:center;color:var(--muted);font-size:13px}
+
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:620px){
+    .grid{grid-template-columns:1fr}
+    .head-row{flex-direction:column;align-items:flex-start;gap:12px}
+    .head-row h1{font-size:30px}
+    .row{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <img class="mark-sm" src="avatar.png" alt="Zevrin 头像">
+    <div class="brand-name">Zevrin</div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">◐</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <a class="back-pill" href="index.html">← 返回</a>
+
+  <div class="head-row">
+    <h1>项目</h1>
+    <div class="seg" role="tablist" aria-label="视图切换">
+      <button id="btnCard" type="button" class="active" aria-pressed="true">▦ 卡片</button>
+      <button id="btnList" type="button" aria-pressed="false">☰ 列表</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <a class="card" href="rockbox.html">
+      <div class="card-top">
+        <div class="icon i-amber">R</div>
+        <div class="card-title">RockBox Launcher</div>
+        <div class="arrow">↗</div>
+      </div>
+      <p>C++ 写的 Minecraft 启动器，单文件便携、零依赖，下载实例、装模组一站搞定，界面中英双语。</p>
+      <div class="tags"><span class="tag">Minecraft</span><span class="tag">启动器</span><span class="tag">C++</span><span class="tag">中英双语</span></div>
+    </a>
+
+    <div class="card card-ghost">
+      <div class="plus">+</div>
+      <div class="t">下一个项目</div>
+      <div class="s">还在写，先占个位置</div>
+    </div>
+
+  </div>
+
+  <div class="list" id="list" hidden>
+
+    <a class="row" href="rockbox.html">
+      <div class="icon i-amber">R</div>
+      <div class="row-main">
+        <div class="row-name">RockBox Launcher</div>
+        <div class="row-desc">C++ 写的 Minecraft 启动器，单文件便携、零依赖，下载实例、装模组一站搞定，界面中英双语。</div>
+        <div class="tags"><span class="tag">Minecraft</span><span class="tag">启动器</span><span class="tag">C++</span><span class="tag">中英双语</span></div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+
+    <div class="row row-ghost">
+      <div class="plus">+</div>
+      <div>下一个项目 · 还在写，先占个位置</div>
+    </div>
+
+  </div>
+
+  <footer>© 2026 Zevrin</footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeBtn');
+  var saved=null; try{saved=localStorage.getItem('zevrin-site-theme');}catch(e){}
+  var dark = saved ? saved==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  function applyTheme(d){
+    root.setAttribute('data-theme', d?'dark':'light');
+    btn.textContent = d?'◑':'◐';
+  }
+  applyTheme(dark);
+  btn.addEventListener('click',function(){
+    dark=!dark; applyTheme(dark);
+    try{localStorage.setItem('zevrin-site-theme', dark?'dark':'light');}catch(e){}
+  });
+
+  var grid=document.getElementById('grid'), list=document.getElementById('list');
+  var btnCard=document.getElementById('btnCard'), btnList=document.getElementById('btnList');
+  var view='card';
+  try{ view=localStorage.getItem('zevrin-projects-view')||'card'; }catch(e){}
+  function applyView(v){
+    view=v;
+    grid.hidden = v!=='card';
+    list.hidden = v!=='list';
+    btnCard.classList.toggle('active', v==='card');
+    btnList.classList.toggle('active', v==='list');
+    btnCard.setAttribute('aria-pressed', v==='card');
+    btnList.setAttribute('aria-pressed', v==='list');
+    try{localStorage.setItem('zevrin-projects-view', v);}catch(e){}
+  }
+  btnCard.addEventListener('click',function(){applyView('card');});
+  btnList.addEventListener('click',function(){applyView('list');});
+  applyView(view);
+})();
+</script>
+</body>
+</html>
