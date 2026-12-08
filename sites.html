@@ -27,9 +27,9 @@
 
   .topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)}
   .topbar-in{max-width:1060px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:10px}
-  .mark-sm{width:26px;height:26px;border-radius:8px;flex:none;background:linear-gradient(145deg,#FFC46B,#E08A1E);
-    display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(224,138,30,.35)}
+  .mark-sm{width:26px;height:26px;flex:none}
   .brand-name{font-weight:700;font-size:15.5px}
+  img.mark-sm{border-radius:50%;object-fit:cover;display:block;box-shadow:0 2px 6px rgba(0,0,0,.12)}
   .spacer{flex:1}
   .back{font-size:13.5px;color:var(--muted)}
   .back:hover{color:var(--accent-deep)}
@@ -80,7 +80,7 @@
 
 <div class="topbar">
   <div class="topbar-in">
-    <div class="mark-sm">Z</div>
+    <img class="mark-sm" src="avatar.png" alt="Zevrin 头像">
     <div class="brand-name">Zevrin</div>
     <div class="spacer"></div>
     <a class="back" href="index.html">← 返回首页</a>
