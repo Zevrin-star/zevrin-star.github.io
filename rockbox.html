@@ -237,11 +237,11 @@ details code{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-si
 
 /* ---------- 下载平台下拉（拆分按钮，两级菜单） ---------- */
 .dl-group{position:relative;z-index:50;display:inline-flex;align-items:stretch}
-.dl-group .btn-primary{border-radius:10px 0 0 10px}
-.dl-caret{border-left:1px solid rgba(0,0,0,.14);border-radius:0 10px 10px 0;
+.dl-group > .btn-primary{border-radius:10px 0 0 10px}
+.dl-group .dl-caret{border-left:1px solid rgba(0,0,0,.14);border-radius:0 10px 10px 0;
   padding:10px 13px;display:inline-flex;align-items:center;justify-content:center}
-html[data-theme="dark"] .dl-caret{border-left-color:rgba(255,255,255,.16)}
-.dl-menu-wrap{position:relative}
+html[data-theme="dark"] .dl-group .dl-caret{border-left-color:rgba(255,255,255,.16)}
+.dl-menu-wrap{position:relative;display:inline-flex;align-items:stretch}
 .dl-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:216px;background:var(--card);
   border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;z-index:50;display:none}
 .dl-menu-wrap.open .dl-menu{display:block}
