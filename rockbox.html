@@ -242,24 +242,26 @@ details code{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-si
   padding:10px 13px;display:inline-flex;align-items:center;justify-content:center}
 html[data-theme="dark"] .dl-group .dl-caret{border-left-color:rgba(255,255,255,.16)}
 .dl-menu-wrap{position:relative;display:inline-flex;align-items:stretch}
-.dl-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:216px;background:var(--card);
-  border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;z-index:50;display:none}
-.dl-menu-wrap.open .dl-menu{display:block}
+.dl-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:276px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:4px;z-index:50;display:none;gap:5px}
+.dl-menu-wrap.open .dl-menu{display:flex}
+.dl-col-main{width:152px;display:flex;flex-direction:column;gap:1px}
+.dl-col-pane{flex:1;min-width:176px;border-left:1px solid var(--line);padding-left:5px;display:flex;flex-direction:column;gap:1px}
 .dl-sub{position:relative}
-.dl-item{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;border-radius:9px;
-  font-size:13.5px;font-weight:500;color:var(--text);background:transparent;border:0;cursor:pointer;
+.dl-item{display:flex;align-items:center;gap:8px;width:100%;padding:5px 12px;border-radius:9px;
+  font-size:13px;font-weight:500;line-height:19px;color:var(--text);background:transparent;border:0;cursor:pointer;
   text-align:left;white-space:nowrap}
 .dl-item:hover{background:var(--soft)}
 .dl-parent .arrow{margin-left:auto;color:var(--sub);font-size:13px;transition:transform .18s}
-.dl-sub.open > .dl-parent{background:var(--soft)}
-.dl-sub.open > .dl-parent .arrow{transform:rotate(90deg)}
-.dl-submenu{display:none;padding:2px 0 2px 16px;margin:0 0 4px}
-.dl-sub.open .dl-submenu{display:block}
-.dl-submenu .dl-item{padding-left:14px}
+.dl-sub.active > .dl-parent{background:var(--soft)}
+.dl-sub.active > .dl-parent .arrow{transform:rotate(90deg)}
+.dl-submenu{display:none;flex-direction:column;gap:2px}
+.dl-submenu.active{display:flex}
+.dl-submenu .dl-item{padding-left:12px}
 .dl-item.disabled{color:var(--sub);cursor:not-allowed}
 .dl-item.disabled:hover{background:transparent}
-.tag{margin-left:auto;font-size:10.5px;font-weight:600;border:1px solid var(--line);border-radius:99px;
-  padding:1px 8px;color:var(--sub)}
+.tag{margin-left:auto;font-size:10.5px;font-weight:600;line-height:14px;border:1px solid var(--line);border-radius:99px;
+  padding:1px 7px;color:var(--sub);white-space:nowrap}
 .tag.ok{color:#2F7D32;border-color:#B7DDB9;background:#EEF6EE}
 html[data-theme="dark"] .tag.ok{color:#7CC982;border-color:#2F5A34;background:#18281B}
 
@@ -293,6 +295,9 @@ footer a:hover{color:var(--accent)}
   .log-item{grid-template-columns:1fr;gap:8px}
   .cta-card{padding:28px}
   .cta-card .right{margin-left:0;width:100%}
+  .dl-menu{flex-direction:column}
+  .dl-col-main{width:100%}
+  .dl-col-pane{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:6px}
 }
 </style>
 </head>
@@ -337,10 +342,19 @@ footer a:hover{color:var(--accent)}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <div class="dl-menu" role="menu">
-              <div class="dl-sub">
-                <button class="dl-item dl-parent" type="button" aria-haspopup="true">
-                  <span>电脑端</span><span class="arrow">›</span>
-                </button>
+              <div class="dl-col-main">
+                <div class="dl-sub">
+                  <button class="dl-item dl-parent" type="button" aria-haspopup="true" aria-expanded="false">
+                    <span>电脑端</span><span class="arrow">›</span>
+                  </button>
+                </div>
+                <div class="dl-sub">
+                  <button class="dl-item dl-parent" type="button" aria-haspopup="true" aria-expanded="false">
+                    <span>手机 / 平板端</span><span class="arrow">›</span>
+                  </button>
+                </div>
+              </div>
+              <div class="dl-col-pane">
                 <div class="dl-submenu">
                   <a class="dl-item" href="RockBox-0.7.0.exe" download="RockBox.exe" role="menuitem">
                     <span>Windows 端</span><span class="tag ok">已发布</span>
@@ -348,11 +362,6 @@ footer a:hover{color:var(--accent)}
                   <span class="dl-item disabled" role="menuitem"><span>Linux 端</span><span class="tag">敬请期待</span></span>
                   <span class="dl-item disabled" role="menuitem"><span>MacOS 端</span><span class="tag">敬请期待</span></span>
                 </div>
-              </div>
-              <div class="dl-sub">
-                <button class="dl-item dl-parent" type="button" aria-haspopup="true">
-                  <span>手机 / 平板端</span><span class="arrow">›</span>
-                </button>
                 <div class="dl-submenu">
                   <span class="dl-item disabled" role="menuitem"><span>HarmonyOS</span><span class="tag">敬请期待</span></span>
                   <span class="dl-item disabled" role="menuitem"><span>iOS</span><span class="tag">敬请期待</span></span>
@@ -702,10 +711,19 @@ footer a:hover{color:var(--accent)}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <div class="dl-menu" role="menu">
-              <div class="dl-sub">
-                <button class="dl-item dl-parent" type="button" aria-haspopup="true">
-                  <span>电脑端</span><span class="arrow">›</span>
-                </button>
+              <div class="dl-col-main">
+                <div class="dl-sub">
+                  <button class="dl-item dl-parent" type="button" aria-haspopup="true" aria-expanded="false">
+                    <span>电脑端</span><span class="arrow">›</span>
+                  </button>
+                </div>
+                <div class="dl-sub">
+                  <button class="dl-item dl-parent" type="button" aria-haspopup="true" aria-expanded="false">
+                    <span>手机 / 平板端</span><span class="arrow">›</span>
+                  </button>
+                </div>
+              </div>
+              <div class="dl-col-pane">
                 <div class="dl-submenu">
                   <a class="dl-item" href="RockBox-0.7.0.exe" download="RockBox.exe" role="menuitem">
                     <span>Windows 端</span><span class="tag ok">已发布</span>
@@ -713,11 +731,6 @@ footer a:hover{color:var(--accent)}
                   <span class="dl-item disabled" role="menuitem"><span>Linux 端</span><span class="tag">敬请期待</span></span>
                   <span class="dl-item disabled" role="menuitem"><span>MacOS 端</span><span class="tag">敬请期待</span></span>
                 </div>
-              </div>
-              <div class="dl-sub">
-                <button class="dl-item dl-parent" type="button" aria-haspopup="true">
-                  <span>手机 / 平板端</span><span class="arrow">›</span>
-                </button>
                 <div class="dl-submenu">
                   <span class="dl-item disabled" role="menuitem"><span>HarmonyOS</span><span class="tag">敬请期待</span></span>
                   <span class="dl-item disabled" role="menuitem"><span>iOS</span><span class="tag">敬请期待</span></span>
@@ -764,13 +777,26 @@ footer a:hover{color:var(--accent)}
   });
 })();
 
-/* 下载平台下拉：点外部 / Esc 关闭，父子级联展开 */
+/* 下载平台下拉：点外部 / Esc 关闭，左右两列切换分组 */
 (function(){
+  function clearActive(group){
+    group.querySelectorAll('.dl-sub.active').forEach(function(s){ s.classList.remove('active'); });
+    group.querySelectorAll('.dl-submenu.active').forEach(function(m){ m.classList.remove('active'); });
+    group.querySelectorAll('.dl-parent').forEach(function(p){ p.setAttribute('aria-expanded','false'); });
+  }
+  function select(group, i){
+    clearActive(group);
+    var subs = group.querySelectorAll('.dl-col-main .dl-sub');
+    var panes = group.querySelectorAll('.dl-col-pane .dl-submenu');
+    if(!subs[i]) return;
+    subs[i].classList.add('active');
+    subs[i].querySelector('.dl-parent').setAttribute('aria-expanded','true');
+    if(panes[i]) panes[i].classList.add('active');
+  }
   function closeAll(){
     document.querySelectorAll('.dl-menu-wrap.open').forEach(function(w){ w.classList.remove('open'); });
-    document.querySelectorAll('.dl-sub.open').forEach(function(s){ s.classList.remove('open'); });
+    document.querySelectorAll('.dl-group').forEach(clearActive);
     document.querySelectorAll('.dl-caret').forEach(function(c){ c.setAttribute('aria-expanded','false'); });
-    document.querySelectorAll('.dl-parent').forEach(function(p){ p.setAttribute('aria-expanded','false'); });
   }
   document.querySelectorAll('.dl-group').forEach(function(group){
     var wrap = group.querySelector('.dl-menu-wrap');
@@ -780,17 +806,13 @@ footer a:hover{color:var(--accent)}
       e.stopPropagation();
       var was = wrap.classList.contains('open');
       closeAll();
-      if(!was) wrap.classList.add('open');
+      if(!was){ wrap.classList.add('open'); select(group, 0); }
       caret.setAttribute('aria-expanded', String(!was));
     });
-    group.querySelectorAll('.dl-parent').forEach(function(p){
+    group.querySelectorAll('.dl-parent').forEach(function(p, i){
       p.addEventListener('click', function(e){
         e.stopPropagation();
-        var sub = p.parentElement;
-        var was = sub.classList.contains('open');
-        sub.parentElement.querySelectorAll('.dl-sub.open').forEach(function(s){ if(s!==sub) s.classList.remove('open'); });
-        if(!was){ sub.classList.add('open'); p.setAttribute('aria-expanded','true'); }
-        else { p.setAttribute('aria-expanded','false'); }
+        select(group, i);
       });
     });
   });
