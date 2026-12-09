@@ -235,6 +235,32 @@ details code{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-si
 .cta-card p{margin:0;color:var(--sub);font-size:14px}
 .cta-card .right{margin-left:auto;display:flex;gap:12px;align-items:center;position:relative}
 
+/* ---------- 下载平台下拉（拆分按钮，两级菜单） ---------- */
+.dl-group{position:relative;z-index:50;display:inline-flex;align-items:stretch}
+.dl-group .btn-primary{border-radius:10px 0 0 10px}
+.dl-caret{border-left:1px solid rgba(0,0,0,.14);border-radius:0 10px 10px 0;
+  padding:10px 13px;display:inline-flex;align-items:center;justify-content:center}
+html[data-theme="dark"] .dl-caret{border-left-color:rgba(255,255,255,.16)}
+.dl-menu-wrap{position:relative}
+.dl-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:216px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;z-index:50;display:none}
+.dl-menu-wrap.open .dl-menu{display:block}
+.dl-sub{position:relative}
+.dl-item{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;border-radius:9px;
+  font-size:13.5px;font-weight:500;color:var(--text);background:transparent;border:0;cursor:pointer;
+  text-align:left;white-space:nowrap}
+.dl-item:hover{background:var(--soft)}
+.dl-parent .arrow{margin-left:auto;color:var(--sub);font-size:13px}
+.dl-submenu{position:absolute;left:calc(100% + 4px);top:-6px;min-width:184px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;display:none}
+.dl-sub.open .dl-submenu{display:block}
+.dl-item.disabled{color:var(--sub);cursor:not-allowed}
+.dl-item.disabled:hover{background:transparent}
+.tag{margin-left:auto;font-size:10.5px;font-weight:600;border:1px solid var(--line);border-radius:99px;
+  padding:1px 8px;color:var(--sub)}
+.tag.ok{color:#2F7D32;border-color:#B7DDB9;background:#EEF6EE}
+html[data-theme="dark"] .tag.ok{color:#7CC982;border-color:#2F5A34;background:#18281B}
+
 /* ---------- 页脚 ---------- */
 footer{border-top:1px solid var(--line);background:var(--card);padding:34px 0 44px}
 footer .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--sub)}
@@ -265,6 +291,7 @@ footer a:hover{color:var(--accent)}
   .log-item{grid-template-columns:1fr;gap:8px}
   .cta-card{padding:28px}
   .cta-card .right{margin-left:0;width:100%}
+  .dl-submenu{position:static;left:0;min-width:0;margin:4px 0 4px 10px}
 }
 </style>
 </head>
@@ -302,7 +329,38 @@ footer a:hover{color:var(--accent)}
       <h1>把 Minecraft<br>装进一只<span class="accent">石匣子</span></h1>
       <p class="lead">一个 exe，一份可搬走的 <b>rb-data</b> 文件夹。没有安装向导、没有运行时依赖、不写注册表 —— 双击就能开，删掉就等于卸载。</p>
       <div class="cta">
-        <a class="btn btn-primary" href="RockBox-0.7.0.exe" download="RockBox.exe">下载 RockBox.exe</a>
+        <div class="dl-group">
+          <a class="btn btn-primary" href="RockBox-0.7.0.exe" download="RockBox.exe">下载 RockBox.exe</a>
+          <div class="dl-menu-wrap">
+            <button class="btn btn-primary dl-caret" type="button" aria-haspopup="true" aria-expanded="false" title="选择平台">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dl-menu" role="menu">
+              <div class="dl-sub">
+                <button class="dl-item dl-parent" type="button" aria-haspopup="true">
+                  <span>电脑端</span><span class="arrow">›</span>
+                </button>
+                <div class="dl-submenu">
+                  <a class="dl-item" href="RockBox-0.7.0.exe" download="RockBox.exe" role="menuitem">
+                    <span>Windows 端</span><span class="tag ok">已发布</span>
+                  </a>
+                  <span class="dl-item disabled" role="menuitem"><span>Linux 端</span><span class="tag">敬请期待</span></span>
+                  <span class="dl-item disabled" role="menuitem"><span>MacOS 端</span><span class="tag">敬请期待</span></span>
+                </div>
+              </div>
+              <div class="dl-sub">
+                <button class="dl-item dl-parent" type="button" aria-haspopup="true">
+                  <span>手机 / 平板端</span><span class="arrow">›</span>
+                </button>
+                <div class="dl-submenu">
+                  <span class="dl-item disabled" role="menuitem"><span>HarmonyOS</span><span class="tag">敬请期待</span></span>
+                  <span class="dl-item disabled" role="menuitem"><span>iOS</span><span class="tag">敬请期待</span></span>
+                  <span class="dl-item disabled" role="menuitem"><span>Android</span><span class="tag">敬请期待</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
         <a class="btn btn-ghost" href="#preview">先看看界面</a>
       </div>
       <div class="mini">
@@ -636,7 +694,38 @@ footer a:hover{color:var(--accent)}
       </div>
       <div class="right">
         <a class="btn btn-ghost" href="#faq">先看答疑</a>
-        <a class="btn btn-primary" href="RockBox-0.7.0.exe" download="RockBox.exe">下载 RockBox.exe</a>
+        <div class="dl-group">
+          <a class="btn btn-primary" href="RockBox-0.7.0.exe" download="RockBox.exe">下载 RockBox.exe</a>
+          <div class="dl-menu-wrap">
+            <button class="btn btn-primary dl-caret" type="button" aria-haspopup="true" aria-expanded="false" title="选择平台">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dl-menu" role="menu">
+              <div class="dl-sub">
+                <button class="dl-item dl-parent" type="button" aria-haspopup="true">
+                  <span>电脑端</span><span class="arrow">›</span>
+                </button>
+                <div class="dl-submenu">
+                  <a class="dl-item" href="RockBox-0.7.0.exe" download="RockBox.exe" role="menuitem">
+                    <span>Windows 端</span><span class="tag ok">已发布</span>
+                  </a>
+                  <span class="dl-item disabled" role="menuitem"><span>Linux 端</span><span class="tag">敬请期待</span></span>
+                  <span class="dl-item disabled" role="menuitem"><span>MacOS 端</span><span class="tag">敬请期待</span></span>
+                </div>
+              </div>
+              <div class="dl-sub">
+                <button class="dl-item dl-parent" type="button" aria-haspopup="true">
+                  <span>手机 / 平板端</span><span class="arrow">›</span>
+                </button>
+                <div class="dl-submenu">
+                  <span class="dl-item disabled" role="menuitem"><span>HarmonyOS</span><span class="tag">敬请期待</span></span>
+                  <span class="dl-item disabled" role="menuitem"><span>iOS</span><span class="tag">敬请期待</span></span>
+                  <span class="dl-item disabled" role="menuitem"><span>Android</span><span class="tag">敬请期待</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -672,6 +761,38 @@ footer a:hover{color:var(--accent)}
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem(KEY, root.dataset.theme); } catch(e) {}
   });
+})();
+
+/* 下载平台下拉：点外部 / Esc 关闭，父子级联展开 */
+(function(){
+  function closeAll(){
+    document.querySelectorAll('.dl-menu-wrap.open').forEach(function(w){ w.classList.remove('open'); });
+    document.querySelectorAll('.dl-sub.open').forEach(function(s){ s.classList.remove('open'); });
+    document.querySelectorAll('.dl-caret').forEach(function(c){ c.setAttribute('aria-expanded','false'); });
+  }
+  document.querySelectorAll('.dl-group').forEach(function(group){
+    var wrap = group.querySelector('.dl-menu-wrap');
+    var caret = group.querySelector('.dl-caret');
+    if(!wrap || !caret) return;
+    caret.addEventListener('click', function(e){
+      e.stopPropagation();
+      var was = wrap.classList.contains('open');
+      closeAll();
+      if(!was) wrap.classList.add('open');
+      caret.setAttribute('aria-expanded', String(!was));
+    });
+    group.querySelectorAll('.dl-parent').forEach(function(p){
+      p.addEventListener('click', function(e){
+        e.stopPropagation();
+        var sub = p.parentElement;
+        var was = sub.classList.contains('open');
+        sub.parentElement.querySelectorAll('.dl-sub.open').forEach(function(s){ if(s!==sub) s.classList.remove('open'); });
+        if(!was) sub.classList.add('open');
+      });
+    });
+  });
+  document.addEventListener('click', closeAll);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeAll(); });
 })();
 
 /* 滚动入场：只做一次，不拖性能 */
