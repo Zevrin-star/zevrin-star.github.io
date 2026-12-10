@@ -661,10 +661,20 @@ footer a:hover{color:var(--accent)}
     <div class="sec-head reveal">
       <p class="kicker">Troubleshooting</p>
       <h2>打不开？多半是系统在拦</h2>
-      <p>没有代码签名，Windows 会把它当成来路不明的程序。按下面顺序试一遍就行。</p>
+      <p>这个提示不是网页弹的，是 Windows 自带的 Defender SmartScreen 在检查，网页这边关不掉它。按下面步骤放行即可。</p>
     </div>
     <div class="faq reveal">
       <details open>
+        <summary>弹出蓝色「Windows 已保护你的电脑」或「很少有人下载」，怎么放行？</summary>
+        <p>这是 SmartScreen 在提醒「发布者未知、下载量还不多」，并不代表有病毒。在窗口里按下面操作就能放行一次：</p>
+        <ol>
+          <li>点「更多信息」（部分版本叫「了解更多信息」）；</li>
+          <li>提示卡片展开后，会出现「仍要运行」按钮；</li>
+          <li>点「仍要运行」，即可启动。</li>
+        </ol>
+        <p>如果只看到「取消 / 删除」，是卡片还没展开，点「更多信息」后「仍要运行」才会出现。发布者显示未知，是因为这个程序还没做代码签名；随着下载量积累、作者完成签名，这类提示会自然减少。</p>
+      </details>
+      <details>
         <summary>Windows 11「智能应用控制」直接拦下，连“更多信息”都没有</summary>
         <p>这是 Win11 独有的 SAC，比 SmartScreen 更严格，未签名程序直接被拦，不给“仍要运行”。关闭它就正常了：</p>
         <ol>
