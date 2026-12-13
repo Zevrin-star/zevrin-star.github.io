@@ -333,10 +333,10 @@ footer a:hover{color:var(--accent)}
     <div>
       <span class="badge"><span class="dot"></span>v0.7.0 · Windows / Linux</span>
       <h1>把 Minecraft<br>装进一只<span class="accent">石匣子</span></h1>
-      <p class="lead">一个 exe，一份可搬走的 <b>rb-data</b> 文件夹。没有安装向导、没有运行时依赖、不写注册表 —— 双击就能开，删掉就等于卸载。</p>
+      <p class="lead">一个便携安装包，一份可搬走的 <b>rb-data</b> 文件夹。没有安装向导、不写系统目录 —— 下载解压就能开，删掉就等于卸载。</p>
       <div class="cta">
         <div class="dl-group">
-          <a class="btn btn-primary" href="RockBox-0.7.0.exe" download="RockBox.exe">下载 RockBox.exe</a>
+          <a class="btn btn-primary" href="RockBox-0.7.0.exe" download="RockBox.exe">下载 RockBox</a>
           <div class="dl-menu-wrap">
             <button class="btn btn-primary dl-caret" type="button" aria-haspopup="true" aria-expanded="false" title="选择平台">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
@@ -375,8 +375,8 @@ footer a:hover{color:var(--accent)}
         <a class="btn btn-ghost" href="#preview">先看看界面</a>
       </div>
       <div class="mini">
-        <span><i></i>C++17 · 原生 Win32</span>
-        <span><i></i>零第三方库</span>
+        <span><i></i>C++17 · Win32 / Qt6</span>
+        <span><i></i>跨平台双端</span>
         <span><i></i>深浅双主题</span>
         <span><i></i>中英双语</span>
         <span><i></i>便携免安装</span>
@@ -409,8 +409,8 @@ footer a:hover{color:var(--accent)}
 <!-- ================= 数据条 ================= -->
 <div class="stats">
   <div class="wrap">
-    <div class="stat"><b>1 个 exe</b><span>不装安装包，绿色便携</span></div>
-    <div class="stat"><b>0 依赖</b><span>不挑运行库，不写注册表</span></div>
+    <div class="stat"><b>1 个安装包</b><span>便携免安装，绿色运行</span></div>
+    <div class="stat"><b>数据本地存</b><span>配置实例都在 rb-data</span></div>
     <div class="stat"><b>4 类直连</b><span>模组 / 整合包 / 资源包 / 光影</span></div>
     <div class="stat"><b>2 套主题</b><span>浅色像纸，深色像岩石</span></div>
   </div>
@@ -429,12 +429,12 @@ footer a:hover{color:var(--accent)}
       <div class="card reveal">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7.5 12 3l8 4.5v9L12 21 4 16.5z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></div>
         <h3>单文件 · 真便携</h3>
-        <p>整只程序就是一个 exe，配置和实例都放在旁边的 <b>rb-data</b>。拷进 U 盘，换台电脑双击就能接着玩。</p>
+        <p>整只程序就是一个便携包，配置和实例都放在旁边的 <b>rb-data</b>。拷进 U 盘，换台电脑接着玩。</p>
       </div>
       <div class="card reveal">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 20h10M3 8h18"/></svg></div>
-        <h3>原生 Win32 自绘</h3>
-        <p>C++17 加 Win32，没有一个第三方库。界面是自己画的圆角与动效，在 125% / 150% 缩放下跟着一起放大。</p>
+        <h3>原生界面 · 圆角动效</h3>
+        <p>Windows 端用 Win32 自绘，Linux 端基于 Qt6 Widgets，圆角、三态动效与缩放两边对齐同一套样式。</p>
       </div>
       <div class="card reveal">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16" opacity=".55"/><path d="M12 7a5 5 0 0 1 5 5" stroke-width="2.4"/></svg></div>
@@ -573,7 +573,7 @@ footer a:hover{color:var(--accent)}
           <li><b>中英双语</b>：全局设置新增「界面语言」，简体中文 / English 随时切，切完界面立刻重建，不用重启。</li>
           <li><b>整界面覆盖</b>：页签、按钮、列表表头、弹窗、必备网站清单、更新说明都跟着语言走。</li>
           <li><b>单位本地化</b>：下载量在英文下按 K / M 显示，中文仍是 万 / 亿。</li>
-          <li><b>选择会记住</b>：语言写进 rb-data\config.ini，下次打开还是上次那套。</li>
+          <li><b>选择会记住</b>：语言写进 rb-data/config.ini，下次打开还是上次那套。</li>
         </ul>
       </div>
       <div class="log-item reveal">
@@ -719,12 +719,12 @@ footer a:hover{color:var(--accent)}
     <div class="cta-card reveal">
       <div>
         <h2>装一只石匣子，开始玩</h2>
-        <p>853 KB，双击即用。第一次运行会在同目录建 <b>rb-data</b>，账号、实例、配置都在里面。</p>
+        <p>下载对应平台的安装包，第一次运行会在数据目录建 <b>rb-data</b>，账号、实例、配置都在里面。</p>
       </div>
       <div class="right">
         <a class="btn btn-ghost" href="#faq">先看答疑</a>
         <div class="dl-group">
-          <a class="btn btn-primary" href="RockBox-0.7.0.exe" download="RockBox.exe">下载 RockBox.exe</a>
+          <a class="btn btn-primary" href="RockBox-0.7.0.exe" download="RockBox.exe">下载 RockBox</a>
           <div class="dl-menu-wrap">
             <button class="btn btn-primary dl-caret" type="button" aria-haspopup="true" aria-expanded="false" title="选择平台">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
@@ -770,7 +770,7 @@ footer a:hover{color:var(--accent)}
   <div class="wrap">
     <span class="mark mk">R</span>
     <span>RockBox Launcher · 岩匣启动器 · v0.7.0</span>
-    <span style="opacity:.7">C++17 + Win32 · 单文件便携 · 无第三方库</span>
+    <span style="opacity:.7">C++17 · Windows / Linux · 便携免安装</span>
     <span class="links">
       <a href="#features">特性</a>
       <a href="#preview">界面</a>
@@ -859,3 +859,4 @@ footer a:hover{color:var(--accent)}
 </script>
 </body>
 </html>
+
