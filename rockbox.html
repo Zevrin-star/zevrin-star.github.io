@@ -778,6 +778,7 @@ footer a:hover{color:var(--accent)}
       <a href="#log">更新</a>
       <a href="#faq">答疑</a>
     </span>
+    <div id="footerQuote" style="flex-basis:100%;margin-top:6px;font-size:12px;opacity:.7;font-style:italic"></div>
   </div>
 </footer>
 
@@ -855,6 +856,23 @@ footer a:hover{color:var(--accent)}
   items.forEach(function(el){ io.observe(el); });
   /* 兜底：观察器漏掉底部元素时，别让内容一直隐身 */
   setTimeout(function(){ items.forEach(function(el){ el.classList.add('in'); }); }, 3000);
+})();
+</script>
+<script>
+(function(){
+  var Q=[
+    "其实地上本没有路，走的人多了，也便成了路。——鲁迅",
+    "千里之行，始于足下。——《老子》",
+    "不积跬步，无以至千里；不积小流，无以成江海。——《荀子》",
+    "天行健，君子以自强不息。——《周易》",
+    "路漫漫其修远兮，吾将上下而求索。——屈原《离骚》",
+    "宝剑锋从磨砺出，梅花香自苦寒来。——《警世贤文》",
+    "成功的花，人们只惊羡她现时的明艳！然而当初她的芽儿，浸透了奋斗的泪泉。——冰心",
+    "凡是过往，皆为序章。——莎士比亚",
+    "可那些没有天赋的人呢，譬如我枕头下发霉的梦。——《譬如我》洛天依 / 姜洄"
+  ];
+  var el=document.getElementById('footerQuote');
+  if(el) el.textContent=Q[Math.floor(Math.random()*Q.length)];
 })();
 </script>
 </body>
