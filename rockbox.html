@@ -331,7 +331,7 @@ footer a:hover{color:var(--accent)}
 <div class="hero">
   <div class="wrap">
     <div>
-      <span class="badge"><span class="dot"></span>v0.7.0 · Windows 10/11 · 单文件 853 KB</span>
+      <span class="badge"><span class="dot"></span>v0.7.0 · Windows / Linux</span>
       <h1>把 Minecraft<br>装进一只<span class="accent">石匣子</span></h1>
       <p class="lead">一个 exe，一份可搬走的 <b>rb-data</b> 文件夹。没有安装向导、没有运行时依赖、不写注册表 —— 双击就能开，删掉就等于卸载。</p>
       <div class="cta">
@@ -359,7 +359,8 @@ footer a:hover{color:var(--accent)}
                   <a class="dl-item" href="RockBox-0.7.0.exe" download="RockBox.exe" role="menuitem">
                     <span>Windows 端</span><span class="tag ok">已发布</span>
                   </a>
-                  <span class="dl-item disabled" role="menuitem"><span>Linux 端</span><span class="tag">敬请期待</span></span>
+                  <a class="dl-item" href="https://github.com/Zevrin-star/Zevrin-star/releases/download/v0.7.0/RockBox_0.7.0_amd64.AppImage" role="menuitem"><span>Linux 端 · AppImage</span><span class="tag ok">已发布</span></a>
+                  <a class="dl-item" href="https://github.com/Zevrin-star/Zevrin-star/releases/download/v0.7.0/RockBox_0.7.0_amd64.deb" role="menuitem"><span>Linux 端 · deb</span><span class="tag ok">已发布</span></a>
                   <span class="dl-item disabled" role="menuitem"><span>MacOS 端</span><span class="tag">敬请期待</span></span>
                 </div>
                 <div class="dl-submenu">
@@ -700,6 +701,14 @@ footer a:hover{color:var(--accent)}
         <summary>点了启动，游戏窗口一闪就没</summary>
         <p>九成是 Java 不对：到「全局设置」把 Java 路径指到 17 或 21 的 <code>javaw.exe</code>；版本很老（1.12 以下）要用 Java 8。设置页里的「JVM 参数」默认已带 <code>-Xmx2G</code>，显存小就把 2G 调小一点。</p>
       </details>
+      <details>
+        <summary>Linux 版怎么装？（AppImage / deb）</summary>
+        <p>启动器不打包 Java，运行游戏前先自行装好 <b>Java 21</b>。两种包任选其一：</p>
+        <ul>
+          <li><b>AppImage（便携，推荐）</b>：下载后终端赋权再运行：<code>chmod +x RockBox_0.7.0_amd64.AppImage</code>，然后双击或 <code>./RockBox_0.7.0_amd64.AppImage</code>；部分发行版需先装 <code>libfuse2</code>。</li>
+          <li><b>deb（Debian / Ubuntu）</b>：<code>sudo apt install ./RockBox_0.7.0_amd64.deb</code>。</li>
+        </ul>
+      </details>
     </div>
   </div>
 </section>
@@ -738,7 +747,8 @@ footer a:hover{color:var(--accent)}
                   <a class="dl-item" href="RockBox-0.7.0.exe" download="RockBox.exe" role="menuitem">
                     <span>Windows 端</span><span class="tag ok">已发布</span>
                   </a>
-                  <span class="dl-item disabled" role="menuitem"><span>Linux 端</span><span class="tag">敬请期待</span></span>
+                  <a class="dl-item" href="https://github.com/Zevrin-star/Zevrin-star/releases/download/v0.7.0/RockBox_0.7.0_amd64.AppImage" role="menuitem"><span>Linux 端 · AppImage</span><span class="tag ok">已发布</span></a>
+                  <a class="dl-item" href="https://github.com/Zevrin-star/Zevrin-star/releases/download/v0.7.0/RockBox_0.7.0_amd64.deb" role="menuitem"><span>Linux 端 · deb</span><span class="tag ok">已发布</span></a>
                   <span class="dl-item disabled" role="menuitem"><span>MacOS 端</span><span class="tag">敬请期待</span></span>
                 </div>
                 <div class="dl-submenu">
