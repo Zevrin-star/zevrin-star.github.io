@@ -265,7 +265,7 @@ html[data-theme="dark"] .dl-group .dl-caret{border-left-color:rgba(255,255,255,.
 .dl-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:276px;background:var(--card);
   border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:4px;z-index:50;display:none;gap:5px}
 .dl-menu-wrap.open .dl-menu{display:flex}
-.dl-col-main{width:152px;display:flex;flex-direction:column;gap:1px}
+.dl-col-main{width:152px;display:flex;flex-direction:column;gap:1px;justify-content:center}
 .dl-col-pane{flex:1;min-width:176px;border-left:1px solid var(--line);padding-left:5px;display:flex;flex-direction:column;gap:1px}
 .dl-sub{position:relative}
 .dl-item{display:flex;align-items:center;gap:8px;width:100%;padding:5px 12px;border-radius:9px;
@@ -277,11 +277,12 @@ html[data-theme="dark"] .dl-group .dl-caret{border-left-color:rgba(255,255,255,.
 .dl-sub.active > .dl-parent .arrow{transform:rotate(90deg)}
 .dl-submenu{display:none;flex-direction:column;gap:2px}
 .dl-submenu.active{display:flex}
-.dl-submenu .dl-item{padding-left:12px}
+.dl-submenu .dl-item{padding:4px 12px}
 .dl-item.disabled{color:var(--sub);cursor:not-allowed}
 .dl-item.disabled:hover{background:transparent}
 /* 左列两组按钮等分高度，消掉「手机 / 平板端」下方的空白 */
-.dl-col-main .dl-sub{flex:1 1 auto;display:flex}
+/* 手机端条目变多后右列变高，左列封顶 61px 并垂直居中，避免被拉成两大块 */
+.dl-col-main .dl-sub{flex:1 1 auto;display:flex;max-height:61px}
 .dl-col-main .dl-parent{height:100%}
 .tag{margin-left:auto;font-size:10.5px;font-weight:600;line-height:14px;border:1px solid var(--line);border-radius:99px;
   padding:1px 7px;color:var(--sub);white-space:nowrap}
@@ -387,9 +388,12 @@ footer a:hover{color:var(--accent)}
                   <button class="dl-item disabled" type="button" disabled role="menuitem" title="macOS 版仍在移植：Qt 6 代码能编，但没出 dmg，也没在 Mac 上实测"><span>macOS 端</span><span class="tag">开发中</span></button>
                 </div>
                 <div class="dl-submenu">
-                  <span class="dl-item disabled" role="menuitem"><span>HarmonyOS</span><span class="tag">敬请期待</span></span>
-                  <span class="dl-item disabled" role="menuitem"><span>iOS</span><span class="tag">敬请期待</span></span>
+                  <span class="dl-item disabled" role="menuitem"><span>HarmonyOS（HUAWEI）</span><span class="tag">敬请期待</span></span>
+                  <span class="dl-item disabled" role="menuitem"><span>iOS（iphone）</span><span class="tag">敬请期待</span></span>
                   <span class="dl-item disabled" role="menuitem"><span>Android</span><span class="tag">敬请期待</span></span>
+                  <span class="dl-item disabled" role="menuitem"><span>ColorOS（OPPO）</span><span class="tag">敬请期待</span></span>
+                  <span class="dl-item disabled" role="menuitem"><span>OriginOS（vivo）</span><span class="tag">敬请期待</span></span>
+                  <span class="dl-item disabled" role="menuitem"><span>HyperOS（小米）</span><span class="tag">敬请期待</span></span>
                 </div>
               </div>
             </div>
@@ -775,9 +779,12 @@ footer a:hover{color:var(--accent)}
                   <button class="dl-item disabled" type="button" disabled role="menuitem" title="macOS 版仍在移植：Qt 6 代码能编，但没出 dmg，也没在 Mac 上实测"><span>macOS 端</span><span class="tag">开发中</span></button>
                 </div>
                 <div class="dl-submenu">
-                  <span class="dl-item disabled" role="menuitem"><span>HarmonyOS</span><span class="tag">敬请期待</span></span>
-                  <span class="dl-item disabled" role="menuitem"><span>iOS</span><span class="tag">敬请期待</span></span>
+                  <span class="dl-item disabled" role="menuitem"><span>HarmonyOS（HUAWEI）</span><span class="tag">敬请期待</span></span>
+                  <span class="dl-item disabled" role="menuitem"><span>iOS（iphone）</span><span class="tag">敬请期待</span></span>
                   <span class="dl-item disabled" role="menuitem"><span>Android</span><span class="tag">敬请期待</span></span>
+                  <span class="dl-item disabled" role="menuitem"><span>ColorOS（OPPO）</span><span class="tag">敬请期待</span></span>
+                  <span class="dl-item disabled" role="menuitem"><span>OriginOS（vivo）</span><span class="tag">敬请期待</span></span>
+                  <span class="dl-item disabled" role="menuitem"><span>HyperOS（小米）</span><span class="tag">敬请期待</span></span>
                 </div>
               </div>
             </div>
