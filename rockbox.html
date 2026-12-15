@@ -216,6 +216,12 @@ html[data-theme="dark"] .ico{background:var(--soft);border-color:var(--soft-line
 .log-item .v em{display:block;font-style:normal;font-size:11.5px;color:var(--sub);font-weight:400;margin-top:2px}
 .log-item ul{margin:0;padding-left:18px;color:var(--sub);font-size:13.5px;line-height:1.9}
 .log-item li b{color:var(--text);font-weight:700}
+/* 版本卡片里的平台状态标签，沿用下载菜单那套 tag */
+.plog{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.plog .tag{margin-left:0;font-size:10px;padding:1px 6px}
+.log-item.soon{background:transparent;border-style:dashed}
+.log-item.soon .v{color:var(--sub)}
+.log-item.soon ul{padding-left:18px}
 
 /* ---------- 必备网站 ---------- */
 .sites{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -591,20 +597,25 @@ footer a:hover{color:var(--accent)}
     <div class="sec-head reveal">
       <p class="kicker">Changelog</p>
       <h2>最近做了什么</h2>
-      <p>最近三版。设置页的「更新说明」里能看到同一份清单。</p>
+      <p>三个已发布版本，外加两个还在路上的平台。设置页的「更新说明」里能看到同一份清单。</p>
     </div>
     <div class="log">
       <div class="log-item reveal">
-        <div class="v">v0.7.0<em>2026 年 12 月</em></div>
+        <div class="v">v0.7.0<em>2026 年 12 月</em>
+          <div class="plog"><span class="tag ok">Windows 已发布</span><span class="tag ok">Linux 已发布</span></div>
+        </div>
         <ul>
           <li><b>中英双语</b>：全局设置新增「界面语言」，简体中文 / English 随时切，切完界面立刻重建，不用重启。</li>
           <li><b>整界面覆盖</b>：页签、按钮、列表表头、弹窗、必备网站清单、更新说明都跟着语言走。</li>
           <li><b>单位本地化</b>：下载量在英文下按 K / M 显示，中文仍是 万 / 亿。</li>
           <li><b>选择会记住</b>：语言写进 rb-data/config.ini，下次打开还是上次那套。</li>
+          <li><b>Linux 移植</b>：Qt 6 Widgets 版本落地，AppImage 与 deb 双包发布，圆角与三态动效与 Windows 端对齐。</li>
         </ul>
       </div>
       <div class="log-item reveal">
-        <div class="v">v0.6.0<em>2026 年 11 月</em></div>
+        <div class="v">v0.6.0<em>2026 年 11 月</em>
+          <div class="plog"><span class="tag ok">Windows 已发布</span></div>
+        </div>
         <ul>
           <li><b>分类小图标</b>：原版游戏 / 模组 / 整合包 / 资源包 / 光影各配一个纯 GDI 手绘图标，下拉框和搜索结果行都有。</li>
           <li><b>全部类别搜索</b>：一次搜索同时捞四类项目，混排列表按各行自己的类型显示图标与安装去向。</li>
@@ -614,11 +625,33 @@ footer a:hover{color:var(--accent)}
         </ul>
       </div>
       <div class="log-item reveal">
-        <div class="v">v0.5.11<em>2026 年 10 月</em></div>
+        <div class="v">v0.5.11<em>2026 年 10 月</em>
+          <div class="plog"><span class="tag ok">Windows 已发布</span></div>
+        </div>
         <ul>
           <li><b>实例打包</b>：一键把实例连同 mods、配置导出成 zip，也能把别人的 zip 直接导回来。</li>
           <li><b>圆角按钮</b>：按钮统一圆角与常态 / 悬停 / 按下三态，按下不再闪一下。</li>
           <li><b>悬停提示</b>：列表里被截断的列，把鼠标停上去就能看全。</li>
+        </ul>
+      </div>
+      <div class="log-item reveal soon">
+        <div class="v">macOS 端<em>2026 · 开发中</em>
+          <div class="plog"><span class="tag">开发中，敬请期待</span></div>
+        </div>
+        <ul>
+          <li><b>代码能编</b>：Qt 6 部分已经能在 macOS 上编译，圆角、三态动效沿用同一套样式。</li>
+          <li><b>还没出包</b>：dmg 尚未产出，也没在真机 Mac 上跑过，所以下载菜单里只能显示「开发中」。</li>
+          <li><b>卡在哪</b>：需要一台 macOS 或 GitHub Actions 的 macos runner 来做签名与打包。</li>
+        </ul>
+      </div>
+      <div class="log-item reveal soon">
+        <div class="v">手机 / 平板端<em>未推出</em>
+          <div class="plog"><span class="tag">未推出，敬请期待</span></div>
+        </div>
+        <ul>
+          <li><b>六套系统待适配</b>：HarmonyOS（HUAWEI）、iOS（iphone）、Android、ColorOS（OPPO）、OriginOS（vivo）、HyperOS（小米）。</li>
+          <li><b>还没开工</b>：桌面端依赖的 Java 运行时与 rb-data 目录结构，移动端要另起一条启动链路。</li>
+          <li><b>状态</b>：未推出，敬请期待。</li>
         </ul>
       </div>
     </div>
