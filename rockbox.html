@@ -188,6 +188,25 @@ html[data-theme="dark"] .ico{background:var(--soft);border-color:var(--soft-line
 .shot-label{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub);font-weight:500}
 .shot-label .sw{width:10px;height:10px;border-radius:3px;background:var(--accent);opacity:.8}
 
+/* 预览示意图：字号整体上调，缩略图里也看得清 */
+.shot .tt{font-size:12px}
+.shot .tab{font-size:12px}
+.shot .tabs .rbl{font-size:11.5px}
+.shot .tabs .rbl .mk{font-size:10.5px}
+.shot .field{font-size:11.5px}
+.shot .btn-sm{font-size:11.5px;padding:4px 11px}
+.shot .count{font-size:11.5px}
+.shot .list .hd{font-size:11.5px}
+.shot .list .rw{font-size:12px}
+.shot .list .dl,.shot .list .vv{font-size:11.5px}
+.shot .inst-row{font-size:12px}
+.shot .inst-row .pill{font-size:10.5px}
+.shot .inst-row .pick{font-size:10.5px}
+.shot .notice{font-size:11.5px}
+.shot .launch{font-size:12.5px}
+.shot .cap{font-size:11.5px}
+.shot .statusline{font-size:11.5px}
+
 /* ---------- 更新日志 ---------- */
 .log{display:grid;gap:12px}
 .log-item{display:grid;grid-template-columns:132px 1fr;gap:18px;padding:20px 22px;border-radius:14px;
@@ -260,6 +279,9 @@ html[data-theme="dark"] .dl-group .dl-caret{border-left-color:rgba(255,255,255,.
 .dl-submenu .dl-item{padding-left:12px}
 .dl-item.disabled{color:var(--sub);cursor:not-allowed}
 .dl-item.disabled:hover{background:transparent}
+/* 左列两组按钮等分高度，消掉「手机 / 平板端」下方的空白 */
+.dl-col-main .dl-sub{flex:1 1 auto;display:flex}
+.dl-col-main .dl-parent{height:100%}
 .tag{margin-left:auto;font-size:10.5px;font-weight:600;line-height:14px;border:1px solid var(--line);border-radius:99px;
   padding:1px 7px;color:var(--sub);white-space:nowrap}
 .tag.ok{color:#2F7D32;border-color:#B7DDB9;background:#EEF6EE}
@@ -361,7 +383,7 @@ footer a:hover{color:var(--accent)}
                   </a>
                   <a class="dl-item" href="https://github.com/Zevrin-star/Zevrin-star/releases/download/v0.7.0/RockBox_0.7.0_amd64.AppImage" role="menuitem"><span>Linux 端 · AppImage</span><span class="tag ok">已发布</span></a>
                   <a class="dl-item" href="https://github.com/Zevrin-star/Zevrin-star/releases/download/v0.7.0/RockBox_0.7.0_amd64.deb" role="menuitem"><span>Linux 端 · deb</span><span class="tag ok">已发布</span></a>
-                  <span class="dl-item disabled" role="menuitem"><span>MacOS 端</span><span class="tag">敬请期待</span></span>
+                  <button class="dl-item disabled" type="button" disabled role="menuitem" title="macOS 版仍在移植：Qt 6 代码能编，但没出 dmg，也没在 Mac 上实测"><span>macOS 端</span><span class="tag">开发中</span></button>
                 </div>
                 <div class="dl-submenu">
                   <span class="dl-item disabled" role="menuitem"><span>HarmonyOS</span><span class="tag">敬请期待</span></span>
@@ -749,7 +771,7 @@ footer a:hover{color:var(--accent)}
                   </a>
                   <a class="dl-item" href="https://github.com/Zevrin-star/Zevrin-star/releases/download/v0.7.0/RockBox_0.7.0_amd64.AppImage" role="menuitem"><span>Linux 端 · AppImage</span><span class="tag ok">已发布</span></a>
                   <a class="dl-item" href="https://github.com/Zevrin-star/Zevrin-star/releases/download/v0.7.0/RockBox_0.7.0_amd64.deb" role="menuitem"><span>Linux 端 · deb</span><span class="tag ok">已发布</span></a>
-                  <span class="dl-item disabled" role="menuitem"><span>MacOS 端</span><span class="tag">敬请期待</span></span>
+                  <button class="dl-item disabled" type="button" disabled role="menuitem" title="macOS 版仍在移植：Qt 6 代码能编，但没出 dmg，也没在 Mac 上实测"><span>macOS 端</span><span class="tag">开发中</span></button>
                 </div>
                 <div class="dl-submenu">
                   <span class="dl-item disabled" role="menuitem"><span>HarmonyOS</span><span class="tag">敬请期待</span></span>
